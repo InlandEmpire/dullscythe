@@ -1,13 +1,21 @@
 <% content_for :title, "Showing post" %>
-<div class="md:w-2/3 w-full">
+<div id="blog_post" class="bg-paper border-5 border-sky-200 border-ridge mt-2 mb-2 p-5">
   <% if notice.present? %>
     <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
   <% end %>
-  <h1 class="font-bold text-4xl">Showing post</h1>
-  <%= render @post %>
+  <%= link_to "< Back to posts", posts_path, class: "font-heading text-1xl font-semibold" %>
+  <hr class="border-black border-solid mt-5 mb-5 ml-10 mr-10">
+  <h1 class="font-heading text-3xl font-semibold mb-2"><%= @post.title %></h1>
+  <%= image_tag @post.banner, alt: "Article banner", class: "logo fit-image mb-2 mt-2z" %>
+  <h2 class="font-heading text-2xl font-semibold"><%= @post.published_at %></h1>
+  <hr class="border-black border-solid mt-5 mb-5 ml-10 mr-10">
+  <div>
+    <h2 class="font-body mt-2"><%= @post.body %></h1>
+  </div>
+  <%# <%= render @post %>
+  <%# Authenticated actions %>
   <% if authenticated? %>
     <%= link_to "Edit this post", edit_post_path(@post), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
     <%= button_to "Destroy this post", @post, method: :delete, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "w-full rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
   <% end %>
-  <%= link_to "Back to posts", posts_path, class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
 </div>
