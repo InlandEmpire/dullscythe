@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper:#F0F0EE;
+  --color-paper:#d8dee9;
   --font-body: "Crimson Pro", Georgia, serif;
   --font-heading: "Cormorant Garamond", Georgia, serif;
 }
