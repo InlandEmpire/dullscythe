@@ -3,8 +3,7 @@
   <% if notice.present? %>
     <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
   <% end %>
-  <div class="flex justify-between items-center">
-    <h1 class="font-bold text-4xl">Posts</h1>
+  <div class="flex justify-between items-center mb-2">
     <% if authenticated? %>
       <%= link_to "New post", new_post_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white block font-medium" %>
     <% end %>
@@ -12,15 +11,27 @@
   <div id="posts" class="min-w-full divide-y divide-gray-200 space-y-5">
     <% if @posts.any? %>
       <% @posts.each do |post| %>
-        <div class="flex flex-col sm:flex-row justify-between items-center pb-5 sm:pb-0">
-          <%= render post %>
-          <% if authenticated? %>
-            <div class="w-full sm:w-auto flex flex-col sm:flex-row space-x-2 space-y-2">
-              <%= link_to "Show", post, class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-              <%= link_to "Edit", edit_post_path(post), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-              <%= button_to "Destroy", post, method: :delete, class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
+        <div class="bg-paper border-5 border-sky-200 border-ridge p-5 flex-1/3 ml-1">
+          <div class="sm:flex-row justify-between items-center pb-5 sm:pb-0">
+            <%= link_to post, class: "block xl:w-1/2" do %>
+              <h1 class="font-heading text-3xl font-semibold mb-2"><%= post.title %> - <%= post.published_at %> </h1>
+            <% end %>
+            <div class="xl:flex mb-2 mt-2">
+              <%= link_to post, class: "block xl:w-1/2" do %>
+                <%= image_tag post.banner, alt: "Post banner", class: "logo fit-image w-full" %>
+              <% end %>
+              <div id="post_preview" class="xl:w-1/2 lg:ml-2">
+                <h2 class="font-body"><%= truncate(post.body.to_plain_text, length: 800) %></h2>
+                <p class="text-center"><%= link_to "Read more...", post, class: "inline-block font-medium mt-1" %></p>
+              </div>
             </div>
-          <% end %>
+            <% if authenticated? %>
+              <div class="w-full sm:w-auto flex flex-col sm:flex-row space-x-2 space-y-2">
+                <%= link_to "Edit", edit_post_path(post), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+                <%= button_to "Destroy", post, method: :delete, class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
+              </div>
+            <% end %>
+          </div>
         </div>
       <% end %>
     <% else %>
