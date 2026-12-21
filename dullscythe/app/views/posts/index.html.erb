@@ -22,7 +22,7 @@
               <% end %>
               <div id="post_preview" class="xl:w-1/2 lg:ml-2">
                 <h2 class="font-body"><%= truncate(post.body.to_plain_text, length: 800) %></h2>
-                <p class="text-center"><%= link_to "Read more...", post, class: "inline-block font-medium mt-1" %></p>
+                <p class="text-center"><%= link_to "Read more...", post, class: "inline-block font-bold mt-1 font-body text-lg" %></p>
               </div>
             </div>
             <% if authenticated? %>
@@ -39,4 +39,6 @@
     <% end %>
   </div>
 </div>
-<%== @pagy.series_nav %>
+<div id="page-bar" class="bg-paper border-5 border-sky-200 border-ridge mb-2 mt-2 text-center w-fit mx-auto px-4">
+  <%== @pagy.series_nav class: "inline-block font-body " %>
+</div>
