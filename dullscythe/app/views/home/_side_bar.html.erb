@@ -4,4 +4,16 @@
 <div>
   <h1 class="font-heading text-2xl font-semibold">Your portal to the internet...</h1>
   <p class="font-body mt-2">Dullscythe is a curated collection of independent, human-made projects.</p>
+  <div id="announcement-block" class="mt-4">
+    <h1 class="mb-2 font-heading text-2xl font-semibold">Announcements</h1>
+    <% @announcements.each do |announcement| %>
+      <p class="font-bold font-body mt-2"><%= announcement.published_at%></p>
+      <p class="font-body mb-3"><%= announcement.body%></p>
+    <% end %>
+    <p class="text-center"><%= link_to "See all...", announcements_path, class: "inline-block font-medium mt-1" %></p>
+  </div>
+  <div id="button-block" class="mt-4">
+    <h1 class="mb-2 font-heading text-2xl font-semibold">Link here!</h1>
+    <p class="font-body mb-3">Placeholder</p>
+  </div>
 </div>

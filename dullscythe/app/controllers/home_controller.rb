@@ -3,6 +3,7 @@ class HomeController < ApplicationController
 
   def index
     @post = Post.last
+    @announcements = Announcement.last(5)
   end
 
   def about
