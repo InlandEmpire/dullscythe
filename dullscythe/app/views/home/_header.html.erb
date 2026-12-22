@@ -2,9 +2,10 @@
   <%= image_tag "dullscythe_banner_thin.webp", alt: "Banner", class: "logo fit-image" %>
 </div>
 <nav class="bg-paper border-5 border-[#8fbcbb] border-ridge mt-2 mb-2">
-  <ul class="flex m-2 text-center divide-x divide-[#8fbcbb]">
-    <li class="flex-1 font-heading text-2xl font-semibold"><%= link_to "Home", root_path, class: "cursor-pointer" %></li>
-    <li class="flex-1 font-heading text-2xl font-semibold"><%= link_to "Posts", posts_path, class: "cursor-pointer" %></li>
-    <li class="flex-1 font-heading text-2xl font-semibold"><%= link_to "About", about_path, class: "cursor-pointer" %></li>
+  <ul class="flex mx-2 my-2 text-center divide-x divide-[#8fbcbb] font-heading text-2xl font-bold leading-none">
+    <li class="flex-1"><%= link_to "Home", root_path %></li>
+    <li class="flex-1"><%= link_to "Posts", posts_path %></li>
+    <li class="flex-1"><%= link_to "About", about_path %></li>
+    <li class="flex-1"><%= link_to "Contact", contact_path %></li>
   </ul>
 </nav>
