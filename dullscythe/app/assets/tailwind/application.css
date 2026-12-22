@@ -1,11 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper:#d8dee9;
+  --color-paper:#3b4252;
   --font-body: "Crimson Pro", Georgia, serif;
   --font-heading: "Cormorant Garamond", Georgia, serif;
 }
 
 .border-ridge {
     border-style: ridge;
+}
+
+body {
+  color:#eceff4;
 }
