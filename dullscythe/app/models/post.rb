@@ -5,7 +5,7 @@ class Post < ApplicationRecord
   has_rich_text :body
 
   # validates registers a check on the model. When you try to save a record, Rails runs every registered check first. If any fail, the record is not saved and Rails records error messages on it instead.
-  validates :title, :published_at, presence: true
+  validates :title, :published_at, :banner, :body, :category, presence: true
 
   # because the class is named Post and inherits from ApplicationRecord, Rails connects it to the posts table. The columns (title, published_at) become methods automatically, so post.title works with no extra code.
 end
