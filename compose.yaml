@@ -1,0 +1,13 @@
+services:
+  blog:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:80"
+    environment:
+      RAILS_MASTER_KEY: ${RAILS_MASTER_KEY}
+    volumes:
+      - blog_storage:/rails/storage
+
+volumes:
+  blog_storage:
