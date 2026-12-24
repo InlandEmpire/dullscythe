@@ -1,5 +1,7 @@
-To clone TO the drive:
+To clone TO the drive (first time):
 git clone --bare /home/anon/Projects/8_Development/2_Web_Development/dullscythe /run/media/anon/Carrier/dullscythe.git
+To PUSH to the drive (other times):
+git push usb main
 
 On the server, pull it:
 git config --global --add safe.directory /run/media/anon/Carrier/dullscythe.git
