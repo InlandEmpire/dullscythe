@@ -2,7 +2,14 @@
   <h2 class="font-heading text-3xl font-bold text-4xl">Latest post</h2>
   <hr class="border-[#8fbcbb] border-solid mt-5 mb-5 ml-10 mr-10">
   <div>
-    <h1 class="font-heading text-3xl font-semibold mb-2"><%= @post.title %></h1>
+    <div class="flex items-center gap-4 mb-3">
+      <div class="flex items-baseline gap-3">
+        <h1 class="font-body text-3xl font-bold"><%= @post.title %></h1>
+        <% if @post.nsfw %>
+          <span class="inline-block bg-[#bf616a] px-1 rounded-md font-body text-2xl font-semibold">18+</span>
+        <% end %>
+      </div>
+    </div>
     <%= image_tag @post.banner, alt: "Latest banner", class: "logo fit-image mb-2 mt-2" %>
     <h2 class="font-heading text-2xl font-semibold"><%= @post.published_at %></h1>
     <hr class="border-[#8fbcbb] border-solid mt-5 mb-5 ml-10 mr-10">
